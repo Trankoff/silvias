@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#10151d">
+  <title>Silvia Empty Road</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game">
+    <canvas id="view"></canvas>
+    <div id="topbar">
+      <div class="brand">SILVIA <span>EMPTY ROAD</span></div>
+      <div class="top-actions">
+        <button id="cameraBtn" class="small">КАМЕРА</button>
+        <button id="resetBtn" class="small">СБРОС</button>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="speed-card"><div class="muted">СКОРОСТЬ</div><div class="speed-line"><strong id="speed">0</strong><span>км/ч</span></div><div class="rpm-track"><i id="rpmBar"></i></div><div class="muted rpm-label">ОБОРОТЫ <b id="rpm">900</b> RPM</div></div>
+      <div class="gear-card"><div class="muted">ПЕРЕДАЧА</div><strong id="gear">1</strong><span id="mode">AUTO</span></div>
+      <div class="status-row"><span id="headStatus">ФАРЫ: ВЫКЛ</span><span id="leftStatus">◀</span><span id="rightStatus">▶</span></div>
+    </div>
+    <div id="controls">
+      <div class="control-col steering">
+        <div class="control-caption">РУЛЬ</div>
+        <div class="pair"><button class="control" data-hold="left">◀</button><button class="control" data-hold="right">▶</button></div>
+        <button class="control secondary" id="leftSignalBtn">ЛЕВЫЙ ПОВОРОТНИК</button>
+      </div>
+      <div class="control-col center-controls">
+        <button class="control secondary" id="lightsBtn">ФАРЫ</button>
+        <button class="control secondary" id="modeBtn">АВТО / МКПП</button>
+        <div class="pair"><button class="control secondary" data-action="down">− ПЕРЕДАЧА</button><button class="control secondary" data-action="up">+ ПЕРЕДАЧА</button></div>
+        <button class="control secondary" data-hold="clutch">СЦЕПЛЕНИЕ</button>
+        <button class="control secondary" id="rightSignalBtn">ПРАВЫЙ ПОВОРОТНИК</button>
+      </div>
+      <div class="control-col pedals">
+        <button class="pedal brake" data-hold="brake">ТОРМОЗ</button>
+        <button class="pedal gas" data-hold="gas">ГАЗ</button>
+      </div>
+    </div>
+    <div id="hint">Нажми на любую педаль или кнопку, чтобы включить звук. Для движения удерживай ГАЗ.</div>
+    <div id="error" hidden></div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
